@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steven's Digital Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9ff;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .portfolio-slide {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #e6f0ff;
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c80ff;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        nav ul li a:hover {
+            color: #2c80ff;
+        }
+        
+        nav ul li a.active {
+            color: #2c80ff;
+        }
+        
+        nav ul li a.active::after {
+            width: 100%;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #2c80ff;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px 0;
+            min-height: 400px;
+        }
+        
+        .intro-text {
+            flex: 1;
+            padding-right: 40px;
+        }
+        
+        .intro-text h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #2c80ff;
+        }
+        
+        .intro-text p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: #2c80ff;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(44, 128, 255, 0.3);
+        }
+        
+        .cta-button:hover {
+            background-color: #1a6fe0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(44, 128, 255, 0.4);
+        }
+        
+        .profile-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .profile-photo {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skills-section, .certificate-section, .about-section {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.8s ease;
+            padding: 0 20px;
+        }
+        
+        .skills-section.active, .certificate-section.active, .about-section.active {
+            max-height: 1500px;
+            padding: 40px 20px;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #2c80ff;
+            text-align: center;
+        }
+        
+        .skills-grid, .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .skill-card, .certificate-card {
+            background-color: #f8fbff;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .skills-section.active .skill-card,
+        .certificate-section.active .certificate-card,
+        .about-section.active .about-content {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        
+        .skills-section.active .skill-card:nth-child(1),
+        .certificate-section.active .certificate-card:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+        
+        .skills-section.active .skill-card:nth-child(2),
+        .certificate-section.active .certificate-card:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+        
+        .skills-section.active .skill-card:nth-child(3),
+        .certificate-section.active .certificate-card:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+        
+        .skill-card:hover, .certificate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-card h3, .certificate-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #2c80ff;
+        }
+        
+        .skill-card p, .certificate-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+        
+        .certificate-image {
+            width: 100%;
+            height: 200px;
+            background-color: #e6f0ff;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #2c80ff;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .certificate-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, #2c80ff, #1a6fe0);
+        }
+        
+        .certificate-image img { 
+            width:100%; 
+            height:100%; 
+            object-fit:cover; 
+            border-radius:8px; 
+            transition: transform 0.3s ease;
+        }
+        
+        .certificate-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #f8fbff;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .about-details {
+            margin-bottom: 30px;
+        }
+        
+        .about-details p {
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #555;
+        }
+        
+        .about-details strong {
+            color: #2c80ff;
+        }
+        
+        .reflection {
+            background-color: #e6f0ff;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #2c80ff;
+        }
+        
+        .reflection h3 {
+            color: #2c80ff;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .reflection p {
+            color: #555;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #2c80ff;
+        }
+        
+        .certificate-image .institution {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .certificate-image .course {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .certificate-image .name {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .certificate-image .cert-text {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+        
+        .back-button {
+            display: inline-block;
+            background-color: #f0f7ff;
+            color: #2c80ff;
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 30px;
+            border: 1px solid #e6f0ff;
+            cursor: pointer;
+        }
+        
+        .back-button:hover {
+            background-color: #e6f0ff;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            
+            .intro-text {
+                padding-right: 0;
+                margin-top: 30px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            .skills-grid, .certificates-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                max-width: 95%;
+                max-height: 80%;
+            }
+            
+            .close-modal {
+                top: 10px;
+                right: 20px;
+                font-size: 30px;
+            }
+            
+            .about-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="portfolio-slide">
+        <header>
+            <div class="logo">My Digital Portfolio</div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-section="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-section="skills">Skills</a></li>
+                    <li><a href="#" class="nav-link" data-section="certificate">Certificate</a></li>
+                    <li><a href="#" class="nav-link" data-section="about">About</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <section id="home-section" class="hero-section">
+            <div class="intro-text">
+                <h1>Hi, I am Steven</h1>
+                <p>An enthusiastic worker who must come up with new ideas and produce the best outcomes. I am pleased to present my digital portfolio in which I present my skills, projects, and achievements.</p>
+                <a href="#" class="cta-button" id="view-work-btn">View My Work</a>
+            </div>
+
+            <div class="profile-image">
+                <div class="profile-photo-placeholder" style="width: 300px; height: 300px; border-radius: 50%; background: linear-gradient(135deg, #e6f0ff, #c2dcff); display: flex; justify-content: center; align-items: center; color: #2c80ff; font-size: 18px; font-weight: 600; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);">
+                    <img src="profile.jfif" alt="Profile Photo" class="profile-photo">
+                </div>
+            </div>
+        </section>
+        
+        <section id="skills-section" class="skills-section">
+            <h2 class="section-title">My Skills</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Certification Presentation</h3>
+                    <p>My portfolio features a dedicated "Certifications" section where I showcase my credentials. Each certificate is presented as a high-quality image that can be clicked to view a larger version or PDF. For verification, I include links to the official credential pages or a unique certificate ID.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <h3>Skills Integration</h3>
+                    <p>I strategically display my certifications within my portfolio's "Skills" section to visually link each credential to a specific competency. By presenting them in a clean, organized grid, visitors can easily browse my verified achievements. Clicking on any certificate reveals more details, including the issuing authority and date earned.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <h3>Interactive Showcase</h3>
+                    <p>To make my certifications stand out, I present them using an interactive carousel or filterable gallery on my portfolio. This dynamic approach allows visitors to quickly filter certificates by topic, such as "Web Development" or "Cloud Computing," making it easy to find relevant proof of my expertise.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="#" class="back-button" id="close-skills">Back to Home</a>
+            </div>
+        </section>
+        
+        <section id="certificate-section" class="certificate-section">
+            <h2 class="section-title">My Certificates</h2>
+            
+            <div class="certificates-grid">
+                <div class="certificate-card">
+                    <div class="certificate-image" data-src="Introduction to AI.png">
+                        <img src="Introduction to AI.png" alt="Creative AI Certificate">
+                    </div>
+                    <h3>Creative Computing Certificate</h3>
+                    <p>This certificate demonstrates proficiency in creative computing concepts and applications, awarded by University of the Arts London.</p>
+                </div>
+                
+                <div class="certificate-card">
+                    <div class="certificate-image" data-src="AI Ethics.png">
+                        <img src="AI Ethics.png" alt="University of Michigan Certificate">
+                    </div>
+                    <h3>University of Michigan Certificate</h3>
+                    <p>A prestigious certificate from the University of Michigan, recognizing completion of specialized coursework and demonstrating expertise in the field.</p>
+                </div>
+                
+                <div class="certificate-card">
+                    <div class="certificate-image" data-src="certificate building html.png">
+                        <img src="certificate building html.png" alt="HTML CSS Certificate">
+                    </div>
+                    <h3>Professional Development</h3>
+                    <p>This certificate acknowledges continuous professional development and commitment to staying current with industry trends and technologies.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="#" class="back-button" id="close-certificate">Back to Home</a>
+            </div>
+        </section>
+        
+        <section id="about-section" class="about-section">
+            <h2 class="section-title">About Me</h2>
+            
+            <div class="about-content">
+                <div class="about-details">
+                    <p><strong>Name:</strong> Steven Wayne B. Chua</p>
+                    <p><strong>Age:</strong> 18 years old</p>
+                    <p><strong>Location:</strong> Lucena City</p>
+                    <p><strong>Education:</strong> Manuel S. Enverga University Foundation</p>
+                </div>
+                
+                <div class="reflection">
+                    <h3>My Reflection</h3>
+                    <p>As a student of MSEUF, I am always trying my best to widen my knowledge, and acquire my skills in the world of technology. My educational experience has taught me that I have to be persistent, curious, and learn continuously. In my opinion, each adversity is a chance to learn, and I take any project seriously and make it my passion. My studies and personal projects have enabled me to have a strong background in different technical fields whilst being creative in my approach to problems. I look forward to further my studies and use my abilities to achieve a positive difference in practical problems.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="#" class="back-button" id="close-about">Back to Home</a>
+            </div>
+        </section>
+    </div>
+    
+    <div class="modal" id="imageModal">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const homeSection = document.getElementById('home-section');
+            const skillsSection = document.getElementById('skills-section');
+            const certificateSection = document.getElementById('certificate-section');
+            const aboutSection = document.getElementById('about-section');
+            const closeSkillsBtn = document.getElementById('close-skills');
+            const closeCertificateBtn = document.getElementById('close-certificate');
+            const closeAboutBtn = document.getElementById('close-about');
+            const viewWorkBtn = document.getElementById('view-work-btn');
+            
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const closeModal = document.getElementById('closeModal');
+            
+            let bothSectionsShown = false;
+            
+            function toggleBothSections() {
+                if (bothSectionsShown) {
+                    skillsSection.classList.remove('active');
+                    certificateSection.classList.remove('active');
+                    bothSectionsShown = false;
+                    
+                    navLinks.forEach(link => {
+                        if (link.getAttribute('data-section') === 'home') {
+                            link.classList.add('active');
+                        } else {
+                            link.classList.remove('active');
+                        }
+                    });
+                } else {
+                    skillsSection.classList.add('active');
+                    certificateSection.classList.add('active');
+                    bothSectionsShown = true;
+                    
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                    });
+                }
+            }
+            
+            function toggleSection(sectionToShow) {
+                skillsSection.classList.remove('active');
+                certificateSection.classList.remove('active');
+                aboutSection.classList.remove('active');
+                bothSectionsShown = false;
+                
+                if (sectionToShow === 'skills') {
+                    skillsSection.classList.add('active');
+                } else if (sectionToShow === 'certificate') {
+                    certificateSection.classList.add('active');
+                } else if (sectionToShow === 'about') {
+                    aboutSection.classList.add('active');
+                }
+                
+                navLinks.forEach(link => {
+                    if (link.getAttribute('data-section') === sectionToShow) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('data-section');
+                    
+                    if (sectionId === 'home') {
+                        skillsSection.classList.remove('active');
+                        certificateSection.classList.remove('active');
+                        aboutSection.classList.remove('active');
+                        bothSectionsShown = false;
+                        navLinks.forEach(link => {
+                            if (link.getAttribute('data-section') === 'home') {
+                                link.classList.add('active');
+                            } else {
+                                link.classList.remove('active');
+                            }
+                        });
+                    } else {
+                        toggleSection(sectionId);
+                    }
+                });
+            });
+            
+            viewWorkBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                toggleBothSections();
+            });
+            
+            closeSkillsBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                toggleSection('home');
+                bothSectionsShown = false;
+            });
+            
+            closeCertificateBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                toggleSection('home');
+                bothSectionsShown = false;
+            });
+            
+            closeAboutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                toggleSection('home');
+                bothSectionsShown = false;
+            });
+            
+            const certificateImages = document.querySelectorAll('.certificate-image');
+            certificateImages.forEach(image => {
+                image.addEventListener('click', function() {
+                    const imgSrc = this.getAttribute('data-src');
+                    modalImage.src = imgSrc;
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            closeModal.addEventListener('click', function() {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
